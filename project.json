@@ -1,0 +1,19 @@
+{
+  "overview": "Land Linkers is a land-brokerage app where owners and agents list, browse, and manage plots with image-forward cards and detailed property views.",
+  "features": [
+    "Responsive grid of plot cards with primary images",
+    "Detailed plot modal showing all photos, dimensions, price, description, and contact info",
+    "Owner and Agent dashboards with consistent plot browsing",
+    "Image upload and gallery for each plot",
+    "Real-time plot updates"
+  ],
+  "category": "productivity",
+  "tags": [
+    "land-brokerage",
+    "real-estate",
+    "dashboard",
+    "plots",
+    "grid"
+  ],
+  "last_updated": "2026-07-03T04:33:11.839Z"
+}

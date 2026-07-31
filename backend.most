@@ -1,0 +1,83 @@
+// Version: 1.0.0
+type BrokerProfile__967752340 =
+  {
+    bio : Text;
+    email : Text;
+    name : Text;
+    phone : Text;
+    photoUrl : Text;
+    title : Text
+  };
+type ContactInquiry__938954691 =
+  {
+    email : Text;
+    message : Text;
+    name : Text;
+    phone : Text;
+    propertyId : ?Nat;
+    timestamp : Time__688418391
+  };
+type Data__80296667<K, V> =
+  {var count : Nat__1040412405; kvs : [var ?(K, V)]};
+type Int__616954475 = Int;
+type Int__837511138 = Int__616954475;
+type Internal__41346355<K, V> =
+  {children : [var ?Node__1000929467<K, V>]; data : Data__80296667<K, V>};
+type Leaf__712614010<K, V> = {data : Data__80296667<K, V>};
+type Map__222667396<K, V> = Map__912772452<K, V>;
+type Map__709709801<K, V> =
+  {var root : Node__1000929467<K, V>; var size : Nat__1040412405};
+type Map__912772452<K, V> = Map__709709801<K, V>;
+type Nat__1040412405 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__1000929467<K, V> =
+  {#internal : Internal__41346355<K, V>; #leaf : Leaf__712614010<K, V>};
+type PropertyListing__248911652 =
+  {
+    acreage : Float;
+    county : Text;
+    created : Time__688418391;
+    description : Text;
+    imageUrl : Text;
+    isFeatured : Bool;
+    landType :
+      {#agricultural; #commercial; #recreational; #residential; #timber};
+    price : Nat;
+    propertyId : Nat;
+    state : Text;
+    status : {#available; #sold};
+    title : Text;
+    zip : Text
+  };
+type Time__298180599 = Int__837511138;
+type Time__688418391 = Time__298180599;
+type UserProfile__491224006 = {name : Text};
+type UserRole__599675725 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__222667396<Principal, UserRole__599675725>
+    };
+  stable brokerProfiles :
+    {
+      var root : Node__1000929467<Nat, BrokerProfile__967752340>;
+      var size : Nat__1040412405
+    };
+  stable contactInquiries :
+    {
+      var root : Node__1000929467<Nat, ContactInquiry__938954691>;
+      var size : Nat__1040412405
+    };
+  stable var nextPropertyId : Nat;
+  stable propertyListings :
+    {
+      var root : Node__1000929467<Nat, PropertyListing__248911652>;
+      var size : Nat__1040412405
+    };
+  stable userProfiles :
+    {
+      var root : Node__1000929467<Principal, UserProfile__491224006>;
+      var size : Nat__1040412405
+    }
+};
